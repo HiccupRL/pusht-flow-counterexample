@@ -7,22 +7,22 @@
 - Scope: paper-standard low-dimensional Push-T, matched residual-MLP policies, five training seeds, local evaluation snapshot dated 17 August 2026.
 - Decision-useful answer: the results reject the universal form of the absence-of-modes claim and do not reproduce MIP≈Flow, while leaving the causal contribution of sampled multimodality unresolved.
 
-## Required-structure map
+## Page structure
 
-- Technical summary: hero verdict and headline metrics.
-- Key findings with visual evidence: fixed-observation, video, performance and noise-probe sections.
-- Scope, data and metric definitions: Experimental design section and table captions.
-- Methodology and model specification: Experimental design cards and expandable MIP formula block.
-- Limitations, uncertainty and robustness: narrowing result, conclusion boundary and validation evidence.
-- Recommended next step and further question: exact author-checkpoint reproduction in the conclusion.
+- Headline: one-sentence finding, three key metrics and scope.
+- Reproduction setup: official dataset provenance and hash, episode/transition counts, tensor schema, split construction, sequence sampling, training hyperparameters and closed-loop protocol.
+- Core results: fixed-observation branching and paired closed-loop performance.
+- Rollouts: same-observation branching and cross-observation diversity.
+- Scope and data: conclusion boundary, next step and downloadable evidence.
+- Secondary diagnostics are collapsed by default to keep the main reading path concise.
 
 ## Chart map
 
 - Fixed-observation evidence: `mip_multimodality_summary.png`; comparison/composition; fields are cross-state side counts, two-sided cell rates and quality; supports the distinction between cross-state diversity and conditional branching.
-- Action-space evidence: `fixed_observation_initial_action_pca.png`; relationship/projection; initial 16×2 action chunks labelled by physical contact side; supports the claim that branching begins in the first predicted chunk.
-- Cell-level robustness: `fixed_state_side_balance_heatmap.png`; matrix; model seed × environment seed with left/right balance; supports cross-cell robustness.
-- Closed-loop performance: `mip_policy_comparison.png`; comparison and uncertainty; policy score, confidence interval, strict success and computation; supports the MIP–Flow quality gap.
-- Noise stress test: `mip_noise_scale_sensitivity.png`; comparison; noise scale, two-sided cell count and quality; supports the branching–quality trade-off.
+- Action-space evidence: `fixed_observation_initial_action_pca.png`; optional detail; initial 16×2 action chunks labelled by contact side.
+- Cell-level robustness: `fixed_state_side_balance_heatmap.png`; optional detail; model seed × environment seed with left/right balance.
+- Closed-loop performance: a compact exact-value table on the page; `mip_policy_comparison.png` remains in the asset snapshot.
+- Noise stress test: `mip_noise_scale_sensitivity.png`; optional detail; branching–quality trade-off.
 - Palette policy: hard two-root cap plus neutrals, inherited from the validated experiment figures. Distinction is also carried by labels, ordering, symbols and exact tables.
 
 ## Validation assessment
@@ -40,4 +40,3 @@ Overall: **Share with caveats**.
 ## Primary external source
 
 Pan et al., *Much Ado About Noising: Dispelling the Myths of Generative Robotic Control*, arXiv:2512.01809 (2025), particularly §§3.2 and 4, Fig. 3 and Eqs. 4.4–4.5.
-

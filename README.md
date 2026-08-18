@@ -4,9 +4,9 @@ The site in this directory is self-contained. It uses repository-local CSS, figu
 
 To publish it with GitHub Pages:
 
-1. Commit the `docs/` directory to the repository's default branch.
+1. Commit and push this directory's contents to the repository's default branch.
 2. In **Settings → Pages**, select **Deploy from a branch**.
-3. Select the default branch and the `/docs` folder, then save.
+3. Select the default branch and the repository root (`/`), then save.
 
 The public URL will be shown by GitHub after deployment. Opening `docs/index.html` locally is sufficient for offline review.
 
@@ -20,4 +20,3 @@ The public URL will be shown by GitHub after deployment. Opening `docs/index.htm
 ## Delivery note
 
 The page is a purpose-built GitHub Pages research note because embedded local videos and repository-native publication were explicit requirements. The portable analytics-report builder was unavailable in this container because no Node-compatible runtime is installed.
-
