@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-08-17T05:16:12.838771+00:00",
+  "source": {
+    "name": "official Diffusion Policy Push-T replay buffer",
+    "archive": "artifacts/paper_standard/source/pusht.zip",
+    "archive_sha256": "63d52a114a3f010861f0181309d165b7d69133ccae426ece2fc94caed147bdf9",
+    "zarr": "artifacts/paper_standard/source/pusht/pusht_cchi_v7_replay.zarr"
+  },
+  "protocol": {
+    "observation_dim": 20,
+    "action_dim": 2,
+    "prediction_horizon": 16,
+    "observation_horizon": 2,
+    "action_horizon": 8,
+    "sequence_pad_before": 1,
+    "sequence_pad_after": 7,
+    "success_threshold": 0.95
+  },
+  "dataset_profile": {
+    "steps": 25650,
+    "episodes": 206,
+    "episode_length": {
+      "min": 49.0,
+      "p10": 78.0,
+      "median": 122.0,
+      "p90": 168.0,
+      "max": 246.0
+    },
+    "state_shape": [
+      25650,
+      5
+    ],
+    "action_shape": [
+      25650,
+      2
+    ],
+    "keypoint_shape": [
+      25650,
+      9,
+      2
+    ],
+    "finite_fraction": 1.0,
+    "duplicate_state_action_rows": 0,
+    "duplicate_state_action_fraction": 0.0,
+    "agent_position_range": [
+      13.45642375946045,
+      510.9578857421875
+    ],
+    "block_position_range": [
+      57.47176742553711,
+      485.6640930175781
+    ],
+    "action_range": [
+      12.0,
+      511.0
+    ],
+    "keypoint_range": [
+      12.201386451721191,
+      521.0679321289062
+    ]
+  },
+  "keypoint_geometry": {
+    "mean_error_px": 0.002570189318275856,
+    "median_error_px": 1.111915235036389e-05,
+    "p99_error_px": 0.026632524197397124,
+    "max_error_px": 2.16660878834176,
+    "local_point_variation_p99_px": 0.02663252419740921,
+    "local_keypoints": [
+      [
+        9.269786834716797,
+        90.04097747802734
+      ],
+      [
+        -60.98347091674805,
+        -1.186730146408081
+      ],
+      [
+        60.91275405883789,
+        -1.3933634757995605
+      ],
+      [
+        -0.2705036699771881,
+        25.543624877929688
+      ],
+      [
+        -14.064927101135254,
+        122.81585693359375
+      ],
+      [
+        39.00273895263672,
+        32.85740280151367
+      ],
+      [
+        -39.96641540527344,
+        32.72965621948242
+      ],
+      [
+        -16.824344635009766,
+        62.86317825317383
+      ],
+      [
+        23.541461944580078,
+        -1.7002878189086914
+      ]
+    ]
+  },
+  "split": {
+    "seed": 42,
+    "train_episodes": 90,
+    "heldout_episodes": 116,
+    "original_val_selected_episodes": 4,
+    "train_sequences": 10726,
+    "heldout_sequences": 13482,
+    "episode_disjoint": true
+  },
+  "expert_replay": {
+    "episodes": 206,
+    "successes": 6,
+    "success_rate": 0.02912621359223301,
+    "max_coverage": {
+      "min": 0.05640323047540264,
+      "p10": 0.8714631321119761,
+      "median": 0.8943282575939544,
+      "p90": 0.9261383325252345,
+      "max": 0.9666637065985249
+    },
+    "first_contact_side_counts": {
+      "left": 99,
+      "right": 102,
+      "central": 5,
+      "no_contact": 0
+    },
+    "left_right_both_present": true,
+    "state_alignment_mean_l2": {
+      "min": 8.92375501587559e-06,
+      "p10": 1.1209279506470148e-05,
+      "median": 1.6147648216461552e-05,
+      "p90": 1.2970131818098443,
+      "max": 44.980232763658094
+    },
+    "state_alignment_max_l2": {
+      "min": 1.7145379796961417e-05,
+      "p10": 2.2091545073371745e-05,
+      "median": 3.2221686481642346e-05,
+      "p90": 1.992201895636045,
+      "max": 146.72191770114074
+    }
+  },
+  "outputs": {
+    "training_sequences": "artifacts/paper_standard/data/pusht_lowdim_sequences.npz",
+    "expert_trajectories": "artifacts/paper_standard/data/expert_replay_trajectories.npz",
+    "expert_episode_audit": "artifacts/paper_standard/data/expert_episode_audit.csv"
+  }
+}

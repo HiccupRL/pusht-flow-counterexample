@@ -1,0 +1,73 @@
+{
+  "assessment": "Ready to share with caveats",
+  "checks": {
+    "rollout_grid": "5760 unique method/model/state/repeat rows",
+    "selection_strata": "all fixed states match the preregistered screen/control lists",
+    "selection_reproduction": "8/8 ambiguity seeds and 8/8 directional controls independently reproduced",
+    "archive_recomputation": "5760/5760 rows recomputed from saved physics trajectories",
+    "fixed_initial_states": "all repeats and all three methods use bitwise-identical reset states within each model/state cell",
+    "deterministic_standard_mip": "80/80 cells have one exact action and one exact repeated trajectory",
+    "cell_aggregation": "240/240 fixed-state cells independently regrouped",
+    "summary_recomputation": "all method means and fixed-state branch counts match row-level data",
+    "noise_scale_stress_test": "1280/1280 OOD-noise rollouts recomputed; branch counts and scores match",
+    "visual_qa": {
+      "images": {
+        "mip_multimodality_summary.png": [
+          1026,
+          3240,
+          3
+        ],
+        "fixed_state_side_balance_heatmap.png": [
+          1460,
+          2900,
+          3
+        ],
+        "fixed_observation_initial_action_pca.png": [
+          882,
+          2700,
+          3
+        ],
+        "mip_noise_scale_sensitivity.png": [
+          882,
+          2250,
+          3
+        ]
+      },
+      "videos": {
+        "cross_state": {
+          "frames": 361,
+          "decoded": [
+            true,
+            true,
+            true
+          ]
+        },
+        "fixed_state": {
+          "frames": 361,
+          "decoded": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    }
+  },
+  "validated_headline": {
+    "standard_mip_both_side_cells": 0,
+    "mip_noise_probe_both_side_cells": 4,
+    "mip_noise_probe_strong_both_side_cells": 1,
+    "flow_both_side_cells": 46,
+    "flow_strong_both_side_cells": 19,
+    "mip_2x_noise_both_side_cells": 5,
+    "mip_2x_noise_strong_both_side_cells": 2,
+    "mip_5x_noise_both_side_cells": 15,
+    "mip_5x_noise_strong_both_side_cells": 9
+  },
+  "required_caveats": [
+    "Across-observation left/right coverage is policy diversity, not same-observation conditional multimodality.",
+    "The MIP stage-1 noise probe is outside the paper-original deterministic inference algorithm.",
+    "The 16 reset states were deliberately stratified for ambiguity and directional controls; they are not a random population estimate.",
+    "Five local MLP checkpoints and one benchmark cannot establish a universal claim for all MIP architectures or tasks."
+  ]
+}

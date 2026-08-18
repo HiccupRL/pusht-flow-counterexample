@@ -1,0 +1,153 @@
+{
+  "generated_at": "2026-08-17T07:30:07.382084+00:00",
+  "protocol": {
+    "task": "paper-standard Push-T lowdim",
+    "model": "deterministic conditional action-chunk regression",
+    "objective": "MSE on normalized 16x2 action chunks",
+    "goal_pose": [
+      256.0,
+      256.0,
+      0.7853981633974483
+    ],
+    "prediction_horizon": 16,
+    "observation_horizon": 2,
+    "action_horizon": 8,
+    "executed_action_slice": [
+      1,
+      9
+    ],
+    "max_steps": 300,
+    "success_threshold": 0.95,
+    "paper_score": "min(max target-area coverage / 0.95, 1)",
+    "model_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "environment_seeds": [
+      100000,
+      100049
+    ],
+    "environment_count_per_model": 50,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20260817,
+    "paired_flow_strategy": "normal_noise"
+  },
+  "aggregate": {
+    "strategy": "regression",
+    "model_seeds": 5,
+    "rollouts": 250,
+    "paper_score_mean": 0.6487161664040486,
+    "paper_score_seed_mean_sd": 0.022983470284428528,
+    "paper_score_hierarchical_ci95": [
+      0.5979926932611576,
+      0.698151265719536
+    ],
+    "max_coverage_mean": 0.6180587110143547,
+    "max_coverage_median": 0.8151929327768983,
+    "strict_successes": 32,
+    "strict_success_rate": 0.128,
+    "strict_success_wilson_ci95_naive": [
+      0.09214693307442182,
+      0.17511224175018894
+    ]
+  },
+  "per_seed": [
+    {
+      "model_seed": 0,
+      "strategy": "regression",
+      "rollouts": 50,
+      "paper_score_mean": 0.6595253106727018,
+      "paper_score_sd": 0.3791146582642897,
+      "max_coverage_mean": 0.6281582297183257,
+      "strict_successes": 6,
+      "strict_success_rate": 0.12,
+      "contact_side_counts": {
+        "left": 21,
+        "right": 24,
+        "central": 5,
+        "no_contact": 0
+      }
+    },
+    {
+      "model_seed": 1,
+      "strategy": "regression",
+      "rollouts": 50,
+      "paper_score_mean": 0.6434827659560094,
+      "paper_score_sd": 0.3911286334026484,
+      "max_coverage_mean": 0.6122665688826708,
+      "strict_successes": 7,
+      "strict_success_rate": 0.14,
+      "contact_side_counts": {
+        "left": 20,
+        "right": 26,
+        "central": 3,
+        "no_contact": 1
+      }
+    },
+    {
+      "model_seed": 2,
+      "strategy": "regression",
+      "rollouts": 50,
+      "paper_score_mean": 0.6191223125900243,
+      "paper_score_sd": 0.39217172013086443,
+      "max_coverage_mean": 0.5897500415028148,
+      "strict_successes": 5,
+      "strict_success_rate": 0.1,
+      "contact_side_counts": {
+        "left": 26,
+        "right": 22,
+        "central": 2,
+        "no_contact": 0
+      }
+    },
+    {
+      "model_seed": 3,
+      "strategy": "regression",
+      "rollouts": 50,
+      "paper_score_mean": 0.680781424403779,
+      "paper_score_sd": 0.3543106995375931,
+      "max_coverage_mean": 0.6487265240001132,
+      "strict_successes": 6,
+      "strict_success_rate": 0.12,
+      "contact_side_counts": {
+        "left": 22,
+        "right": 27,
+        "central": 1,
+        "no_contact": 0
+      }
+    },
+    {
+      "model_seed": 4,
+      "strategy": "regression",
+      "rollouts": 50,
+      "paper_score_mean": 0.6406690183977283,
+      "paper_score_sd": 0.3767795846423564,
+      "max_coverage_mean": 0.6113921909678492,
+      "strict_successes": 8,
+      "strict_success_rate": 0.16,
+      "contact_side_counts": {
+        "left": 23,
+        "right": 24,
+        "central": 3,
+        "no_contact": 0
+      }
+    }
+  ],
+  "comparison": {
+    "comparison": "regression minus normal_noise Flow",
+    "paired_paper_score_difference": -0.21150699727516847,
+    "paired_paper_score_difference_hierarchical_ci95": [
+      -0.26333866004808193,
+      -0.16212896558331383
+    ],
+    "paired_strict_success_rate_difference": -0.068,
+    "paired_strict_success_difference_hierarchical_ci95": [
+      -0.136,
+      0.0
+    ],
+    "environment_model_pairs": 250
+  }
+}

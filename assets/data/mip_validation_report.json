@@ -1,0 +1,24 @@
+{
+  "assessment": "Ready to share with caveats",
+  "checks": {
+    "rollout_grid": "250 unique model/environment pairs",
+    "metric_formula": "paper score and strict success recomputed exactly",
+    "checkpoints": "5/5 matched 50k original-MIP checkpoints",
+    "trajectory_archives": "all 250 archived maxima match CSV",
+    "initial_state_pairing": "all 250 MIP initial states exactly match Flow",
+    "aggregate_recomputation": {
+      "paper_score_mean": 0.6822361362138779,
+      "strict_success_rate": 0.16,
+      "paired_difference_vs_flow": -0.17798702746533915,
+      "paired_difference_vs_regression": 0.03351996980982937
+    },
+    "deterministic_inference": "bitwise identical repeated two-step outputs",
+    "visual_artifacts": "video and both charts decode with expected dimensions",
+    "feishu": "section 14 verified at revision 62; video hash matched"
+  },
+  "required_caveats": [
+    "Matched local architecture/budget, not a byte-for-byte reproduction of the authors' full training stack.",
+    "Strict-success Wilson intervals are naive; paired hierarchical intervals control method comparisons.",
+    "One benchmark cannot establish or refute a universal causal mechanism."
+  ]
+}

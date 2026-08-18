@@ -1,0 +1,173 @@
+{
+  "generated_at": "2026-08-17T08:08:15.602301+00:00",
+  "protocol": {
+    "task": "paper-standard Push-T lowdim",
+    "model": "paper-original deterministic two-step Minimal Iterative Policy",
+    "objective": "MSE(pi(o,0,0),a) + MSE(pi(o,t*a+(1-t)*z,t),a), t=0.9",
+    "inference": "a0=pi(o,0,0); a=pi(o,t*a0,t); deterministic, 2 NFE",
+    "goal_pose": [
+      256.0,
+      256.0,
+      0.7853981633974483
+    ],
+    "prediction_horizon": 16,
+    "observation_horizon": 2,
+    "action_horizon": 8,
+    "executed_action_slice": [
+      1,
+      9
+    ],
+    "max_steps": 300,
+    "success_threshold": 0.95,
+    "paper_score": "min(max target-area coverage / 0.95, 1)",
+    "model_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "environment_seeds": [
+      100000,
+      100049
+    ],
+    "environment_count_per_model": 50,
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20260817,
+    "paired_references": [
+      "normal_noise Flow",
+      "regression"
+    ]
+  },
+  "aggregate": {
+    "strategy": "mip_two_step",
+    "model_seeds": 5,
+    "rollouts": 250,
+    "paper_score_mean": 0.6822361362138779,
+    "paper_score_seed_mean_sd": 0.040508997040704736,
+    "paper_score_hierarchical_ci95": [
+      0.6272349459126204,
+      0.737603301975547
+    ],
+    "max_coverage_mean": 0.6501964199424932,
+    "max_coverage_median": 0.8659414109260068,
+    "strict_successes": 40,
+    "strict_success_rate": 0.16,
+    "strict_success_wilson_ci95_naive": [
+      0.11975380512206552,
+      0.2105368385348368
+    ]
+  },
+  "per_seed": [
+    {
+      "model_seed": 0,
+      "strategy": "mip_two_step",
+      "rollouts": 50,
+      "paper_score_mean": 0.648254811015438,
+      "paper_score_sd": 0.3901004325462022,
+      "max_coverage_mean": 0.6161478942749504,
+      "strict_successes": 2,
+      "strict_success_rate": 0.04,
+      "contact_side_counts": {
+        "left": 25,
+        "right": 22,
+        "central": 3,
+        "no_contact": 0
+      }
+    },
+    {
+      "model_seed": 1,
+      "strategy": "mip_two_step",
+      "rollouts": 50,
+      "paper_score_mean": 0.7308337258606015,
+      "paper_score_sd": 0.3541599950217526,
+      "max_coverage_mean": 0.6972746435410186,
+      "strict_successes": 9,
+      "strict_success_rate": 0.18,
+      "contact_side_counts": {
+        "left": 24,
+        "right": 24,
+        "central": 2,
+        "no_contact": 0
+      }
+    },
+    {
+      "model_seed": 2,
+      "strategy": "mip_two_step",
+      "rollouts": 50,
+      "paper_score_mean": 0.7138556361564156,
+      "paper_score_sd": 0.3736057069717335,
+      "max_coverage_mean": 0.6808012924237898,
+      "strict_successes": 10,
+      "strict_success_rate": 0.2,
+      "contact_side_counts": {
+        "left": 17,
+        "right": 29,
+        "central": 4,
+        "no_contact": 0
+      }
+    },
+    {
+      "model_seed": 3,
+      "strategy": "mip_two_step",
+      "rollouts": 50,
+      "paper_score_mean": 0.6369959411619424,
+      "paper_score_sd": 0.38293344433133847,
+      "max_coverage_mean": 0.6070920850349526,
+      "strict_successes": 8,
+      "strict_success_rate": 0.16,
+      "contact_side_counts": {
+        "left": 22,
+        "right": 26,
+        "central": 2,
+        "no_contact": 0
+      }
+    },
+    {
+      "model_seed": 4,
+      "strategy": "mip_two_step",
+      "rollouts": 50,
+      "paper_score_mean": 0.681240566874992,
+      "paper_score_sd": 0.3626430032082015,
+      "max_coverage_mean": 0.6496661844377545,
+      "strict_successes": 11,
+      "strict_success_rate": 0.22,
+      "contact_side_counts": {
+        "left": 23,
+        "right": 26,
+        "central": 1,
+        "no_contact": 0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "MIP minus normal-noise Flow",
+      "paired_paper_score_difference": -0.17798702746533915,
+      "paired_paper_score_difference_hierarchical_ci95": [
+        -0.24887834009841456,
+        -0.10926706589298397
+      ],
+      "paired_strict_success_rate_difference": -0.036,
+      "paired_strict_success_difference_hierarchical_ci95": [
+        -0.128,
+        0.052000000000000005
+      ],
+      "environment_model_pairs": 250
+    },
+    {
+      "comparison": "MIP minus deterministic regression",
+      "paired_paper_score_difference": 0.03351996980982937,
+      "paired_paper_score_difference_hierarchical_ci95": [
+        -0.03717624965847906,
+        0.10460078464332356
+      ],
+      "paired_strict_success_rate_difference": 0.032,
+      "paired_strict_success_difference_hierarchical_ci95": [
+        -0.048,
+        0.11199999999999999
+      ],
+      "environment_model_pairs": 250
+    }
+  ]
+}

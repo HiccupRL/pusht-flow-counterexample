@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-08-17T10:06:12.597278+00:00",
+  "protocol": {
+    "task": "paper-standard Push-T lowdim",
+    "question": "conditional left/right contact multimodality at a fixed initial observation",
+    "model_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "environment_seeds": [
+      100000,
+      100004,
+      100008,
+      100011,
+      100015,
+      100021,
+      100026,
+      100032,
+      100001,
+      100005,
+      100007,
+      100010,
+      100003,
+      100006,
+      100009,
+      100012
+    ],
+    "ambiguity_screen_environment_seeds": [
+      100000,
+      100004,
+      100008,
+      100011,
+      100015,
+      100021,
+      100026,
+      100032
+    ],
+    "directional_control_environment_seeds": [
+      100001,
+      100005,
+      100007,
+      100010,
+      100003,
+      100006,
+      100009,
+      100012
+    ],
+    "selection_rule": "ambiguity screen chosen before this test: all 8 environment seeds where existing normal-Flow runs split 2/3 or 3/2 across five training seeds; controls are four unanimous-left and four unanimous-right seeds",
+    "repeats_by_method": {
+      "mip_standard": 8,
+      "mip_stage1_noise_probe": 32,
+      "flow_normal_noise": 32
+    },
+    "fixed_state_definition": "same model checkpoint and exact same environment reset seed; only inference noise changes",
+    "strong_both_sides_definition": "both left and right observed, with the rarer side >=20% of left+right contacts",
+    "mip_noise_probe": "a0=pi(o,0,0); a=pi(o,0.9*a0+0.1*z,0.9); diagnostic only",
+    "flow_steps": 50,
+    "max_steps": 300,
+    "success_threshold": 0.95
+  },
+  "method_summaries": [
+    {
+      "method": "mip_standard",
+      "inference_status": "paper-original deterministic MIP",
+      "rollouts": 640,
+      "cells": 80,
+      "repeats_per_cell": 8,
+      "paper_score_mean": 0.7226529741264576,
+      "strict_success_rate": 0.1,
+      "contact_side_counts": {
+        "left": 280,
+        "right": 304,
+        "central": 56,
+        "no_contact": 0
+      },
+      "side_conditioned_quality": {
+        "left": {
+          "rollouts": 280,
+          "paper_score_mean": 0.651708907081389,
+          "strict_success_rate": 0.0
+        },
+        "right": {
+          "rollouts": 304,
+          "paper_score_mean": 0.7681782130092184,
+          "strict_success_rate": 0.18421052631578946
+        },
+        "central": {
+          "rollouts": 56,
+          "paper_score_mean": 0.8302362982739554,
+          "strict_success_rate": 0.14285714285714285
+        },
+        "no_contact": {
+          "rollouts": 0,
+          "paper_score_mean": null,
+          "strict_success_rate": null
+        }
+      },
+      "fixed_state": [
+        {
+          "selection_stratum": "ambiguity_screen",
+          "cells": 40,
+          "both_sides_cells": 0,
+          "both_sides_cell_rate": 0.0,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "strong_both_sides_cells": 0,
+          "strong_both_sides_cell_rate": 0.0,
+          "mean_lr_entropy_bits": 0.0
+        },
+        {
+          "selection_stratum": "directional_control",
+          "cells": 40,
+          "both_sides_cells": 0,
+          "both_sides_cell_rate": 0.0,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "strong_both_sides_cells": 0,
+          "strong_both_sides_cell_rate": 0.0,
+          "mean_lr_entropy_bits": 0.0
+        },
+        {
+          "selection_stratum": "all",
+          "cells": 80,
+          "both_sides_cells": 0,
+          "both_sides_cell_rate": 0.0,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "strong_both_sides_cells": 0,
+          "strong_both_sides_cell_rate": 0.0,
+          "mean_lr_entropy_bits": 0.0
+        }
+      ],
+      "initial_action_unique_count_min": 1,
+      "initial_action_unique_count_median": 1.0,
+      "initial_action_unique_count_max": 1,
+      "max_initial_action_repeat_abs_difference": 0.0
+    },
+    {
+      "method": "mip_stage1_noise_probe",
+      "inference_status": "diagnostic only; not standard MIP inference",
+      "rollouts": 2560,
+      "cells": 80,
+      "repeats_per_cell": 32,
+      "paper_score_mean": 0.710979302931699,
+      "strict_success_rate": 0.14375,
+      "contact_side_counts": {
+        "left": 1108,
+        "right": 1220,
+        "central": 232,
+        "no_contact": 0
+      },
+      "side_conditioned_quality": {
+        "left": {
+          "rollouts": 1108,
+          "paper_score_mean": 0.6421754186466208,
+          "strict_success_rate": 0.13357400722021662
+        },
+        "right": {
+          "rollouts": 1220,
+          "paper_score_mean": 0.7666496038397684,
+          "strict_success_rate": 0.15491803278688523
+        },
+        "central": {
+          "rollouts": 232,
+          "paper_score_mean": 0.7468281679317929,
+          "strict_success_rate": 0.1336206896551724
+        },
+        "no_contact": {
+          "rollouts": 0,
+          "paper_score_mean": null,
+          "strict_success_rate": null
+        }
+      },
+      "fixed_state": [
+        {
+          "selection_stratum": "ambiguity_screen",
+          "cells": 40,
+          "both_sides_cells": 1,
+          "both_sides_cell_rate": 0.025,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.0,
+            0.15
+          ],
+          "strong_both_sides_cells": 1,
+          "strong_both_sides_cell_rate": 0.025,
+          "mean_lr_entropy_bits": 0.02028195311147832
+        },
+        {
+          "selection_stratum": "directional_control",
+          "cells": 40,
+          "both_sides_cells": 3,
+          "both_sides_cell_rate": 0.075,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.0,
+            0.2512499999999818
+          ],
+          "strong_both_sides_cells": 0,
+          "strong_both_sides_cell_rate": 0.0,
+          "mean_lr_entropy_bits": 0.0292813758570439
+        },
+        {
+          "selection_stratum": "all",
+          "cells": 80,
+          "both_sides_cells": 4,
+          "both_sides_cell_rate": 0.05,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.0,
+            0.1625
+          ],
+          "strong_both_sides_cells": 1,
+          "strong_both_sides_cell_rate": 0.0125,
+          "mean_lr_entropy_bits": 0.024781664484261112
+        }
+      ],
+      "initial_action_unique_count_min": 32,
+      "initial_action_unique_count_median": 32.0,
+      "initial_action_unique_count_max": 32,
+      "max_initial_action_repeat_abs_difference": 0.0911644771695137
+    },
+    {
+      "method": "flow_normal_noise",
+      "inference_status": "standard stochastic Flow inference",
+      "rollouts": 2560,
+      "cells": 80,
+      "repeats_per_cell": 32,
+      "paper_score_mean": 0.8648672357692202,
+      "strict_success_rate": 0.165625,
+      "contact_side_counts": {
+        "left": 1264,
+        "right": 1216,
+        "central": 80,
+        "no_contact": 0
+      },
+      "side_conditioned_quality": {
+        "left": {
+          "rollouts": 1264,
+          "paper_score_mean": 0.8619193604881406,
+          "strict_success_rate": 0.1550632911392405
+        },
+        "right": {
+          "rollouts": 1216,
+          "paper_score_mean": 0.8675771593784214,
+          "strict_success_rate": 0.17927631578947367
+        },
+        "central": {
+          "rollouts": 80,
+          "paper_score_mean": 0.8702528263504196,
+          "strict_success_rate": 0.125
+        },
+        "no_contact": {
+          "rollouts": 0,
+          "paper_score_mean": null,
+          "strict_success_rate": null
+        }
+      },
+      "fixed_state": [
+        {
+          "selection_stratum": "ambiguity_screen",
+          "cells": 40,
+          "both_sides_cells": 39,
+          "both_sides_cell_rate": 0.975,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.85,
+            1.0
+          ],
+          "strong_both_sides_cells": 19,
+          "strong_both_sides_cell_rate": 0.475,
+          "mean_lr_entropy_bits": 0.6814438021576285
+        },
+        {
+          "selection_stratum": "directional_control",
+          "cells": 40,
+          "both_sides_cells": 7,
+          "both_sides_cell_rate": 0.175,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.0,
+            0.45
+          ],
+          "strong_both_sides_cells": 0,
+          "strong_both_sides_cell_rate": 0.0,
+          "mean_lr_entropy_bits": 0.04776654816217857
+        },
+        {
+          "selection_stratum": "all",
+          "cells": 80,
+          "both_sides_cells": 46,
+          "both_sides_cell_rate": 0.575,
+          "both_sides_cell_rate_cluster_bootstrap_ci95": [
+            0.3375,
+            0.8125
+          ],
+          "strong_both_sides_cells": 19,
+          "strong_both_sides_cell_rate": 0.2375,
+          "mean_lr_entropy_bits": 0.36460517515990354
+        }
+      ],
+      "initial_action_unique_count_min": 32,
+      "initial_action_unique_count_median": 32.0,
+      "initial_action_unique_count_max": 32,
+      "max_initial_action_repeat_abs_difference": 1.3437459468841553
+    }
+  ],
+  "standard_mip_exact_repeated_trajectory_cells": 80,
+  "standard_mip_total_repeated_trajectory_cells": 80,
+  "standard_mip_all_repeated_trajectories_exact": true
+}
